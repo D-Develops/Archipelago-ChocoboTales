@@ -1,28 +1,24 @@
 from __future__ import annotations
 from BaseClasses import Item, ItemClassification
 
+from . import item_table
+
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from .world import ChocoboTalesWorld
 
-ITEM_NAME_TO_ID = {
-    "Nothing": 0,
-    "Feather": 1,
-}
+ITEM_NAME_TO_ID = {name: data.code for name, data in item_table.items()}
 
-DEFAULT_ITEM_CLASSIFICATIONS = {
-    "Feather": ItemClassification.progression,
-}
+DEFAULT_ITEM_CLASSIFICATIONS = {name: data.classification for name, data in item_table.items()}
 
 class ChocoboTalesItem(Item):
     game = "Chocobo Tales"
 
 def create_all_items(world: ChocoboTalesWorld) -> None:
     # create
-    itempool: list[Item] = []
+    itempool: list[ChocoboTalesItem] = []
     for item_name in ITEM_NAME_TO_ID:
-        if ITEM_NAME_TO_ID[item_name] != 0:
-            itempool.append(world.create_item(item_name))
+        itempool.append(world.create_item(item_name))
 
     # add filler if necessary
     # number_of_items = len(itempool)
