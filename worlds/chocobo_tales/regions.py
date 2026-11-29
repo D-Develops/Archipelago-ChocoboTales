@@ -1,7 +1,7 @@
 from __future__ import annotations
 from BaseClasses import Entrance, Region
 
-from .region_enum import RegionName
+from .region_enum import RegionName, region_exits_table
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
@@ -17,11 +17,11 @@ def create_all_regions(world:ChocoboTalesWorld) -> None:
         r : Region(r.value, world.player, world.multiworld)
         for r in RegionName
     }
-
     # submit it to the multiworld as a list
     world.multiworld.regions += regions.values()
 
 def connect_regions(world:ChocoboTalesWorld) -> None:
-    pass
-    #village = world.get_region("Village")
-    #village.connect(volcano,"Village to volcano")
+    for origin_name, exits in region_exits_table:
+            origin = world.get_region(origin_name)
+            for target in exits:
+                origin.connect(world.get_region(target), origin.name+" to "+RegionName[target])
