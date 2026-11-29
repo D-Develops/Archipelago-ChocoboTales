@@ -1,7 +1,7 @@
 from __future__ import annotations
 from BaseClasses import Entrance, Region
 
-from .region_enum import RegionName, region_exits_table
+from .region_enum import RegionName, region_exits_table, entrance_name
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
@@ -24,4 +24,4 @@ def connect_regions(world:ChocoboTalesWorld) -> None:
     for origin_name, exits in region_exits_table:
             origin = world.get_region(origin_name)
             for target in exits:
-                origin.connect(world.get_region(target), origin.name+" to "+RegionName[target])
+                origin.connect(world.get_region(target), entrance_name(origin_name, target))
