@@ -21,7 +21,7 @@ def create_all_regions(world:ChocoboTalesWorld) -> None:
     world.multiworld.regions += regions.values()
 
 def connect_regions(world:ChocoboTalesWorld) -> None:
-    for origin_name, exits in region_exits_table:
+    for origin_name, exits in region_exits_table.items():
             origin = world.get_region(origin_name)
             for target in exits:
                 origin.connect(world.get_region(target), entrance_name(origin_name, target))
