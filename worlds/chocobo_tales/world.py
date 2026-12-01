@@ -5,6 +5,7 @@ from typing import Any, TYPE_CHECKING
 
 from worlds.AutoWorld import World
 from . import items, locations, regions, rules
+from .region_enum import RegionName
 from . import options as chocobo_tales_options
 
 class ChocoboTalesWorld(World):
@@ -15,7 +16,7 @@ class ChocoboTalesWorld(World):
     options_dataclass = chocobo_tales_options.ChocoboTalesOptions
     options: chocobo_tales_options.ChocoboTalesOptions
 
-    origin_region_name = "Village"
+    origin_region_name = RegionName.EARLY_FARM
 
     def create_regions(self) -> None:
         regions.create_and_connect_regions(self)
