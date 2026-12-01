@@ -1,12 +1,13 @@
 from __future__ import annotations
 from BaseClasses import Item, ItemClassification
 
-from . import item_table
+from .item_table import item_table
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from .world import ChocoboTalesWorld
 
+print("item_table is a", type(item_table), "with", len(item_table), "entries")
 ITEM_NAME_TO_ID = {name: data.code for name, data in item_table.items()}
 
 DEFAULT_ITEM_CLASSIFICATIONS = {name: data.classification for name, data in item_table.items()}

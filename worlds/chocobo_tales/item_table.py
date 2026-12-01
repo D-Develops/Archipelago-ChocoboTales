@@ -28,7 +28,3 @@ item_table:dict[str,ItemData] = {
     "061 Mist Dragon": ItemData(61, ItemClassification.filler),
     "103 Bahamut": ItemData(103, ItemClassification.useful),
 }
-
-
-def items():
-    return item_table
