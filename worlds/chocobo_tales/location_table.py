@@ -28,7 +28,3 @@ location_table:dict[str, LocationData] = {
     "Pathway card": LocationData(61, RegionName.VILLAGE),
     "Hayhouse card": LocationData(103, RegionName.EARLY_FARM),
 }
-
-
-def items():
-    return location_table

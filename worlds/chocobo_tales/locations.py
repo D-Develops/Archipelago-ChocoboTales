@@ -1,14 +1,14 @@
 from __future__ import annotations
 from BaseClasses import ItemClassification, Location
 from . import items
+from .location_table import location_table
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from .world import ChocoboTalesWorld
 
-LOCATION_NAME_TO_ID = {
-    "dummy loc": 1,
-}
+print("location_table is a", type(location_table), "with", len(location_table), "entries")
+LOCATION_NAME_TO_ID = {name: data.code for name, data in location_table.items()}
 
 class ChocoboTalesLocation(Location):
     game = "Chocobo Tales"
@@ -20,10 +20,7 @@ def create_locations(world: ChocoboTalesWorld) -> None:
     create_regular_locations(world)
 
 def create_regular_locations(world:ChocoboTalesWorld) -> None:
-    village = world.get_region("Village")
-
-    #dummy location
-    village_locations = get_location_names_with_ids(
-        ["dummy loc"] #["first", "second", etc]
-    )
-    village.add_locations(village_locations, ChocoboTalesLocation)
+    for name, data in location_table.items():
+        region = world.get_region(data.region)
+        location = ChocoboTalesLocation(world.player, name, data.code, region)
+        region.locations.append(location)
