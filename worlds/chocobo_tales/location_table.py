@@ -1,30 +1,38 @@
-from typing import NamedTuple, Optional
+from typing import NamedTuple, NewType, Optional
 from .region_enum import RegionName
+
+Address = NewType("Address", int)
+Mask = NewType("Mask", int)
 
 class LocationData(NamedTuple):
     code: Optional[int]
     region: RegionName
+    address: Optional[Address] = None
+    mask: Optional[Mask] = None
 
 location_table:dict[str, LocationData] = {
-    # chocobos 131-150
-    "Chubby card": LocationData(131, RegionName.EARLY_FARM),
-    "Gazzy card": LocationData(132, RegionName.EARLY_FARM),
-    # epilogues 151-200 (rounded up from 198)
-    "AC1 under 5 minutes": LocationData(151, RegionName.EARLY_FARM),
-    "AC1 battle lv 2": LocationData(152, RegionName.VILLAGE),
-    "AC1 battle lv 5 - reward 2": LocationData(153, RegionName.LOWER_VOLCANO),
-    # events and items 201 onward
-    "AC1 battle lv 1": LocationData(201, RegionName.VILLAGE),
-    "Magnifying glass": LocationData(202, RegionName.LOWER_VOLCANO),
-    # cards 1-130 (122 + 5 promo cards rounded up)
-    "Bomberwall silver": LocationData(9, RegionName.LOWER_VOLCANO),
-    "Bomberwall gold": LocationData(10, RegionName.LOWER_VOLCANO),
-    "Volcano base ledge card": LocationData(13, RegionName.LOWER_VOLCANO),
-    "AC1 damageless": LocationData(27, RegionName.LOWER_VOLCANO),
-    "AC1 under 30 seconds": LocationData(29, RegionName.LOWER_VOLCANO),
-    "AC1 under 25 seconds": LocationData(31, RegionName.LOWER_VOLCANO),
-    "Cactuar rock card": LocationData(33, RegionName.FARM_ROCK),
-    "AC1 battle lv 5 - reward 1":LocationData(34, RegionName.LOWER_VOLCANO),
-    "Pathway card": LocationData(61, RegionName.VILLAGE),
-    "Hayhouse card": LocationData(103, RegionName.EARLY_FARM),
+    # early game overworld
+        #"Chubby card": LocationData(1, RegionName.EARLY_FARM),
+        #"Gazzy card": LocationData(2, RegionName.EARLY_FARM),
+    "Pathway card": LocationData(1, RegionName.VILLAGE),
+    "Hayhouse card": LocationData(2, RegionName.EARLY_FARM, 0x020a361b, 0x01),
+    "Cactuar rock card": LocationData(3, RegionName.FARM_ROCK, 0x020a3613, 0x10),
+    # AC1
+        #"AC1 under 5 minutes": LocationData(6, RegionName.EARLY_FARM),
+    "AC1 under 5 minutes (reward 1)": LocationData(4, RegionName.EARLY_FARM, 0x020a36fa, 0x02),
+        #"AC1 battle lv 1": LocationData(8, RegionName.VILLAGE),
+    "AC1 battle lv 2 (reward 1)": LocationData(5, RegionName.VILLAGE, 0x020a36f9, 0x80),
+    "AC1 battle lv 2 (reward 2)": LocationData(6, RegionName.VILLAGE, 0x020a36f9, 0x80),
+    "AC1 damageless": LocationData(7, RegionName.LOWER_VOLCANO, 0x020a36f9, 0x08),
+    "AC1 under 30 seconds": LocationData(8, RegionName.LOWER_VOLCANO, 0x020a36f9, 0x20),
+    "AC1 under 25 seconds": LocationData(9, RegionName.LOWER_VOLCANO, 0x020a36f9, 0x10),
+    "AC1 battle lv 5 (reward 1)": LocationData(10, RegionName.LOWER_VOLCANO, 0x020a36f9, 0x40),
+    "AC1 battle lv 5 (reward 2)": LocationData(11, RegionName.LOWER_VOLCANO, 0x020a36f9, 0x40),
+    "AC1 battle lv 5 (reward 3)": LocationData(12, RegionName.LOWER_VOLCANO, 0x020a36f9, 0x40),
+    # lower volcano
+    "Magnifying glass": LocationData(13, RegionName.LOWER_VOLCANO, 0x020a3601, 0x02),
+    "Bomberwall silver": LocationData(14, RegionName.LOWER_VOLCANO, 0x020a360e, 0x40),
+    "Bomberwall gold": LocationData(15, RegionName.LOWER_VOLCANO, 0x020a360e, 0x10),
+    "Volcano base ledge card": LocationData(16, RegionName.LOWER_VOLCANO, 0x020a360e, 0x04),
+
 }
