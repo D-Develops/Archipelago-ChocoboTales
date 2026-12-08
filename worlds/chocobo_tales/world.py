@@ -7,6 +7,7 @@ from worlds.AutoWorld import World
 from . import items, locations, regions, rules
 from .region_enum import RegionName
 from . import options as chocobo_tales_options
+from .consistency import validate_tables
 
 class ChocoboTalesWorld(World):
     game = "Chocobo Tales"
@@ -17,6 +18,10 @@ class ChocoboTalesWorld(World):
     options: chocobo_tales_options.ChocoboTalesOptions
 
     origin_region_name = RegionName.EARLY_FARM
+
+    def __init__(self, multiworld, player):
+        super().__init__(multiworld, player)
+        validate_tables()
 
     def create_regions(self) -> None:
         regions.create_and_connect_regions(self)
