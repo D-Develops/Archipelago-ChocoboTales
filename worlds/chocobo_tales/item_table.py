@@ -15,11 +15,11 @@ item_table:dict[str,ItemData] = {
         #"Chubby": ItemData(131, ItemClassification.progression),
         #"Gazzy": ItemData(132, ItemClassification.progression),
     # epilogues and miracles 200-300 (about 50 for epilogues and 50 for miracles)
-    "AC1 epilogue 1": ItemData(201, ItemClassification.filler, 0x0a36f4, 0x80),
+        #"AC1 epilogue 1": ItemData(201, ItemClassification.filler, 0x0a36f4, 0x80),
         #"Gazzy baloon pop": ItemData(202, ItemClassification.progression),
-    "AC1 epilogue 2": ItemData(203, ItemClassification.filler, 0x0a36f4, 0x40),
+        #"AC1 epilogue 2": ItemData(203, ItemClassification.filler, 0x0a36f4, 0x40),
     "AC1 miracle 2": ItemData(204, ItemClassification.progression, 0x0a35ff, 0x40), # gives chubby his meat to open lower volcano
-    "AC1 epilogue 3": ItemData(205, ItemClassification.filler, 0x0a36f4, 0x20),
+        #"AC1 epilogue 3": ItemData(205, ItemClassification.filler, 0x0a36f4, 0x20),
     "AC1 miracle 3": ItemData(206, ItemClassification.useful, 0x0a35ff, 0x20), # moves rock hiding 033 Cactuar
     # events and items 300 onward
         #"Tutorial End": ItemData(301, ItemClassification.progression), # after winning AC1_battle_1
