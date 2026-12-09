@@ -20,7 +20,7 @@ item_table:dict[str,ItemData] = {
         #"AC1 epilogue 2": ItemData(203, ItemClassification.filler, 0x0a36f4, 0x40),
     "AC1 miracle 2": ItemData(204, ItemClassification.progression, 0x0a35ff, 0x40), # gives chubby his meat to open lower volcano
         #"AC1 epilogue 3": ItemData(205, ItemClassification.filler, 0x0a36f4, 0x20),
-    "AC1 miracle 3": ItemData(206, ItemClassification.useful, 0x0a35ff, 0x20), # moves rock hiding 033 Cactuar
+    "AC1 miracle 3": ItemData(206, ItemClassification.progression, 0x0a35ff, 0x20), # moves rock hiding 033 Cactuar
     # events and items 300 onward
         #"Tutorial End": ItemData(301, ItemClassification.progression), # after winning AC1_battle_1
     "Magnifying glass": ItemData(302, ItemClassification.useful, 0x0a367b, 0x02),
