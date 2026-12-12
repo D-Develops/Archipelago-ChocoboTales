@@ -8,6 +8,8 @@ from . import items, locations, regions, rules
 from .region_enum import RegionName
 from . import options as chocobo_tales_options
 from .consistency import validate_tables
+from .item_table import item_table
+from .card_table import card_table
 
 class ChocoboTalesWorld(World):
     game = "Chocobo Tales"
@@ -21,6 +23,7 @@ class ChocoboTalesWorld(World):
 
     def __init__(self, multiworld, player):
         super().__init__(multiworld, player)
+        self.pack_to_card: dict[int, int] = {}
         validate_tables()
 
     def create_regions(self) -> None:
@@ -29,6 +32,9 @@ class ChocoboTalesWorld(World):
 
     def create_rules(self) -> None:
         rules.set_rules(self)
+
+    def generate_early(self) -> None:
+        self._assign_cards_to_packs()
 
     def create_items(self) -> None:
         items.create_all_items(self)
@@ -43,3 +49,24 @@ class ChocoboTalesWorld(World):
         return self.options.as_dict(
 
         )
+
+    def fill_slot_data(self) -> dict:
+        return {"pack_to_card": self.pack_to_card}
+
+    def _assign_cards_to_packs(self):
+        available_cards = list(card_table.values())
+        self.random.shuffle(available_cards)
+        # get cards from item_table, basically a list of 1, 2, 3, ..., 122
+        card_codes = sorted(
+            item.code for item in item_table.values()
+            if item.code < 130
+        )
+        # check that we have enough cards
+        if len(available_cards) < len(card_codes):
+            raise ValueError(
+                f"Not enough cards ({len(available_cards)}) for card packs ({len(card_codes)})"
+            )
+        # assign the cards
+        for code in card_codes:
+            card = available_cards.pop()
+            self.pack_to_card[code] = card.id

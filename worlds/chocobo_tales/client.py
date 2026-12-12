@@ -28,17 +28,20 @@ class ChocoboTalesClient(BizHawkClient):
         self.locally_sent: set[int] = set()
         self.pending_suppress: dict[int, int] = {}
         self.suppress_timeout = 300 #around 5 minutes assuming 1 tick/second
-
+        self.pack_to_card: dict[int, int] = {}
 
     async def validate_rom(self, ctx: "BizHawkClientContext") -> bool:
         ctx.game = self.game
         ctx.items_handling = 0b111 # remote item handling or 0b001
-        ctx.want_slot_data = False
+        ctx.want_slot_data = True
         return True
 
     async def game_watcher(self, ctx: "BizHawkClientContext") -> None:
         if ctx.server is None or ctx.slot is None:
             return
+        if not self.pack_to_card and ctx.slot_data:
+            self.pack_to_card = {int(k): int(v) for k, v in ctx.slot_data["pack_to_card"].items()}
+            logger.info(f"Loaded pack-to-card mapping for {len(self.pack_to_card)} packs.")
         try:
             await self._process_location_check(ctx)
             await self._process_received_items(ctx)
@@ -80,10 +83,10 @@ class ChocoboTalesClient(BizHawkClient):
 
     async def give_item(self, ctx: BizHawkClientContext, item_id: int) -> None:
         item = ITEM_BY_ID[item_id]
-        #if item_id < 130: # i.e. a card by design
-        #    card_index = self.pack_to_card[item.code]
-        #    cad_data = card_table[card_index]
-
+        if item_id < 130: # i.e. a card by design
+            card_index = self.pack_to_card[item.code]
+            card_data = card_table[card_index]
+            await self.write_memory(ctx, card_data.address, card_data.mask)
         if item.address is None:
             logger.info(f"No memory write defined for item {item_id}")
         else:
