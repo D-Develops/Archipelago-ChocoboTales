@@ -1,17 +1,82 @@
 from enum import Enum, StrEnum
-from typing import NamedTuple
-
+from typing import NamedTuple, Optional
+from rule_builder.rules import Rule, Has
 
 class RegionName(StrEnum):
     EARLY_FARM = "Early Farm"
     VILLAGE = "Village"
     LOWER_VOLCANO = "Lower Volcano"
     FARM_ROCK = "Farm Rock"
+    VILLAGE_OUTSKIRTS = "Village Outskirts"
+    LL1_BATTLE_LV2 = "LL1 Battle lv2"
+    MIDDLE_VOLCANO = "Middle Volcano"
+    LL1_BATTLE_LV4 = "LL1 Battle lv4"
+    LL1_BATTLE_LV5 = "LL1 Battle lv5"
+    LL1_TRIAL = "LL1 Trial"
+    VOLCANO_LAVA_ISLAND = "Volcano Lava Island"
+    VOLCANO_CAVE = "Volcano Cave"
+    VOLCANO_LAVA_LAKE = "Volcano Lava Lake"
+    GELP_HOUSE = "Gelp House"
+    UC1_BATTLE_LV3 = "UC1 Battle lv3"
+    UC1_BATTLE_LV4 = "UC1 Battle lv4"
+    UC1_BATTLE_LV5 = "UC1 Battle lv5"
+    MOLE_HOLE = "Mole Hole"
+    CHUBBY_CAKE = "Chubby Cake"
+    SCRIBBLES = "Scribbles"
+    VOLCANO_SUMMIT = "Volcano Summit"
+    UC2_BATTLE_LV2_3 = "UC2 Battle lv2-3"
+    UC2_BATTLE_LV4 = "UC2 Battle lv4"
+    UC2_BATTLE_LV5 = "UC2 Battle lv5"
+    VOLCANO_CARBUNCLE = "Volcano Carbuncle"
+    CHEESE = "Cheese"
+    VOLCANO_BOSS = "Volcano Boss"
 
-region_exits_table: dict[RegionName, list[RegionName]] = {
-    RegionName.EARLY_FARM: [RegionName.VILLAGE],
-    RegionName.VILLAGE: [RegionName.FARM_ROCK, RegionName.LOWER_VOLCANO],
+class Exit(NamedTuple):
+    destination: RegionName
+    rule: Optional[Rule] = None # None means always accessible
+
+region_exits_table: dict[RegionName, list[Exit]] = {
+    RegionName.EARLY_FARM: [
+        Exit(RegionName.VILLAGE),
+    ],
+    RegionName.VILLAGE: [
+        Exit(RegionName.FARM_ROCK, Has("AC1 miracle 3")),
+        Exit(RegionName.LOWER_VOLCANO, Has("AC1 miracle 2")),
+        Exit(RegionName.VILLAGE_OUTSKIRTS, Has("AC1 miracle 2")),
+        Exit(RegionName.GELP_HOUSE, Has("Beginner Deck")), # since chocobos on the ground cannot be randomized currently
+        Exit(RegionName.CHUBBY_CAKE, Has("UC1 miracle 2")),
+        Exit(RegionName.SCRIBBLES, Has("Dolly")),
+        Exit(RegionName.CHEESE, Has("Belle")),
+    ],
+    RegionName.LOWER_VOLCANO: [
+        Exit(RegionName.LL1_BATTLE_LV2, Has("LL1 battle lv2 access")),
+        Exit(RegionName.MIDDLE_VOLCANO, Has("LL1 miracle 1")),
+        Exit(RegionName.LL1_BATTLE_LV4, Has("LL1 battle lv4 access")),
+        Exit(RegionName.LL1_BATTLE_LV5, Has("LL1 battle lv5 access")),
+        Exit(RegionName.LL1_TRIAL, Has("LL1 trial access")),
+        Exit(RegionName.MOLE_HOLE, Has("UC1 miracle 3")),
+    ],
+    RegionName.MIDDLE_VOLCANO: [
+        Exit(RegionName.VOLCANO_LAVA_ISLAND, Has("LL1 miracle 3")),
+        Exit(RegionName.VOLCANO_CAVE, Has("LL1 miracle 2")),
+        Exit(RegionName.VOLCANO_CARBUNCLE, Has("UC2 miracle 3"))
+    ],
+    RegionName.VOLCANO_CAVE: [
+        Exit(RegionName.VOLCANO_LAVA_LAKE, Has("Beginner Deck")),
+    ],
+    RegionName.VOLCANO_LAVA_LAKE: [
+        Exit(RegionName.UC1_BATTLE_LV3, Has("UC1 battle access")),
+        Exit(RegionName.UC1_BATTLE_LV4, Has("UC1 battle lv4 access")),
+        Exit(RegionName.UC1_BATTLE_LV5, Has("UC1 battle lv5 access")),
+        Exit(RegionName.VOLCANO_SUMMIT, Has("UC1 miracle 1")),
+    ],
+    RegionName.VOLCANO_SUMMIT: [
+        Exit(RegionName.UC2_BATTLE_LV2_3, Has("UC2 battle lv2-3 access")),
+        Exit(RegionName.UC2_BATTLE_LV4, Has("UC2 battle lv4 access")),
+        Exit(RegionName.UC2_BATTLE_LV5, Has("UC2 battle lv5 access")),
+        Exit(RegionName.VOLCANO_BOSS, Has("UC2 miracle 1")),
+    ],
 }
 
-def entrance_name(origin, target) -> str:
-    return origin + " to " + target
+def entrance_name(origin : RegionName, destination: RegionName) -> str:
+    return f"{origin.value} -> {destination.value}"
