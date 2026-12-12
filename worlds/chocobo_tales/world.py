@@ -68,5 +68,22 @@ class ChocoboTalesWorld(World):
             )
         # assign the cards
         for code in card_codes:
-            card = available_cards.pop()
-            self.pack_to_card[code] = card.id
+            popped_card = available_cards.pop()
+            missing_id = None
+            if popped_card.requirements is not None:
+                # check each requirement
+                for req_id in popped_card.requirements:
+                    # if one is not in the list already
+                    if req_id not in self.pack_to_card:
+                        missing_id = req_id
+                        break
+                if missing_id is not None:
+                    self.pack_to_card[code] = missing_id
+                    # insert the card back into the available_cards list instead of the other
+                    for card in available_cards:
+                        if card.id is missing_id:
+                            card.id = popped_card.id
+                            break
+                else:
+                    #all requirements where satisfied
+                    self.pack_to_card[code] = popped_card.id

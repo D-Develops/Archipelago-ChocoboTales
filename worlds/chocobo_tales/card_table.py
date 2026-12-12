@@ -1,4 +1,4 @@
-from typing import NamedTuple, NewType
+from typing import NamedTuple, NewType, List, Optional
 
 Address = NewType("Address", int)
 Mask = NewType("Mask", int)
@@ -7,6 +7,7 @@ class CardData(NamedTuple):
     id : int
     address: Address
     mask: Mask
+    requirements: Optional[List[int]] = None
 
 card_table:dict[int,CardData] = {
     "009 Bomb": CardData(9, 0x0A367E, 0x40),
