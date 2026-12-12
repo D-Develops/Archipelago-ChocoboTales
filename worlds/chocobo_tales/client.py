@@ -7,6 +7,7 @@ from NetUtils import ClientStatus
 
 from .item_table import item_table, ItemData
 from .location_table import location_table, LocationData
+from .card_table import card_table
 
 LOCATION_BY_ID: dict[int, LocationData] = {
     loc.code: loc
