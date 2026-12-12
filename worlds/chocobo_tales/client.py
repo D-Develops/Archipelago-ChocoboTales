@@ -40,76 +40,91 @@ class ChocoboTalesClient(BizHawkClient):
         if ctx.server is None or ctx.slot is None:
             return
         try:
-            #### 1. check for new locations to send
-            for loc_id, loc_data in LOCATION_BY_ID.items():
-                # if we checked the item already skip it else read the data
-                if loc_id not in ctx.checked_locations and loc_id not in self.locally_sent:
-                    data = await bizhawk.read(ctx.bizhawk_ctx, [(loc_data.address, 1, "Main RAM")])
-                    # has location been checked? compare to mask bitwise
-                    if data[0][0] & loc_data.mask:
-                        # send the message
-                        await ctx.send_msgs([{"cmd":"LocationChecks", "locations": [loc_id]}])
-                        self.locally_sent.add(loc_id)
-                        logger.info(f"Location {loc_id} checked")
-                        # mark for deletion the natively granted item if it was not also archipelago received
-                        if loc_data.native_item is not None:
-                            if item_table[loc_data.native_item].code not in {i.item for i in ctx.items_received}:
-                                self.pending_suppress[item_table[loc_data.native_item].code] = self.suppress_timeout
-                                logger.info(f"Item {loc_data.native_item} (ID {item_table[loc_data.native_item].code}) marked for suppression")
-
-            #### 2. apply received items
-            # check whether there are new received items
-            if len(ctx.items_received) > self.items_received_index:
-                for item in ctx.items_received[self.items_received_index:]:
-                    await self.give_item(ctx, item.item)
-                    self.pending_suppress.pop(item.item, None)
-                    if item.item in self.pending_suppress:
-                        logger.info(f"Removed received item {item.item} from suppression")
-                self.items_received_index = len(ctx.items_received)
-
-            #### 3. scan for pending suppress
-            if self.pending_suppress:
-                # build the list of codes to suppress
-                codes = [c for c in self.pending_suppress
-                         if ITEM_BY_ID.get(c) is not None #if the key exists
-                         and ITEM_BY_ID[c].address is not None #if the item has an address i.e. is not an event
-                         ]
-                if codes:
-                    results = await bizhawk.read(
-                        ctx.bizhawk_ctx,
-                        [(ITEM_BY_ID[c].address, 1, "Main RAM") for c in codes]
-                    )
-                    # go through the results and suppress all set flags
-                    for code, data in zip(codes, results):
-                        if data[0] & ITEM_BY_ID[code].mask:
-                            new_value = data[0] & ~ITEM_BY_ID[code].mask
-                            await bizhawk.write(
-                                ctx.bizhawk_ctx,
-                                [(ITEM_BY_ID[code].address, [new_value], "Main RAM")]
-                            )
-                            self.pending_suppress.pop(code, None)
-                            logger.info(f"Suppressed native item {code}")
-                        else:
-                            # decrease the timeout
-                            self.pending_suppress[code] -= 1
-                            if self.pending_suppress[code] <= 0:
-                                self.pending_suppress.pop(code, None)
-                                logger.info(f"Timeout waiting for native item {code}")
-
+            await self._process_location_check(ctx)
+            await self._process_received_items(ctx)
+            await self._process_pending_suppression(ctx)
         except bizhawk.RequestFailedError:
             # it is normal to get here when emulator is not available for any reason
             return
 
+    async def _process_location_check(self, ctx):
+        #### 1. check for new locations to send
+        for loc_id, loc_data in LOCATION_BY_ID.items():
+            # if we checked the item already skip it else read the data
+            if loc_id not in ctx.checked_locations and loc_id not in self.locally_sent:
+                data = await bizhawk.read(ctx.bizhawk_ctx, [(loc_data.address, 1, "Main RAM")])
+                # has location been checked? compare to mask bitwise
+                if data[0][0] & loc_data.mask:
+                    # send the message
+                    await ctx.send_msgs([{"cmd": "LocationChecks", "locations": [loc_id]}])
+                    self.locally_sent.add(loc_id)
+                    logger.info(f"Location {loc_id} checked")
+                    # mark for deletion the natively granted item if it was not also archipelago received
+                    if loc_data.native_item is not None:
+                        if item_table[loc_data.native_item].code not in {i.item for i in ctx.items_received}:
+                            self.pending_suppress[item_table[loc_data.native_item].code] = self.suppress_timeout
+                            logger.info(
+                                f"Item {loc_data.native_item} (ID {item_table[loc_data.native_item].code}) marked for suppression")
+
+    async def _process_received_items(self, ctx):
+        #### 2. apply received items
+        # check whether there are new received items
+        if len(ctx.items_received) > self.items_received_index:
+            for item in ctx.items_received[self.items_received_index:]:
+                await self.give_item(ctx, item.item)
+                self.pending_suppress.pop(item.item, None)
+                if item.item in self.pending_suppress:
+                    logger.info(f"Removed received item {item.item} from suppression")
+            self.items_received_index = len(ctx.items_received)
+
+
     async def give_item(self, ctx: BizHawkClientContext, item_id: int) -> None:
-        if ITEM_BY_ID[item_id].address is None:
+        item = ITEM_BY_ID[item_id]
+        #if item_id < 130: # i.e. a card by design
+        #    card_index = self.pack_to_card[item.code]
+        #    cad_data = card_table[card_index]
+
+        if item.address is None:
             logger.info(f"No memory write defined for item {item_id}")
         else:
-            # copy the mask already present
-            current = (await bizhawk.read(ctx.bizhawk_ctx, [(ITEM_BY_ID[item_id].address, 1, "Main RAM")]))[0][0]
-            new_value = current | ITEM_BY_ID[item_id].mask
-            await bizhawk.write(ctx.bizhawk_ctx, [(ITEM_BY_ID[item_id].address, [new_value], "Main RAM")])
+            await self.write_memory(ctx, item.address, item.mask)
             logger.info(f"Item {item_id} given")
 
+    async def write_memory(self, ctx, address, new_mask):
+        # copy the mask already present and OR it to new mask
+        current = (await bizhawk.read(ctx.bizhawk_ctx, [(address, 1, "Main RAM")]))[0][0]
+        new_value = current | new_mask
+        await bizhawk.write(ctx.bizhawk_ctx, [(address, [new_value], "Main RAM")])
+
+    async def _process_pending_suppression(self, ctx):
+        #### 3. scan for pending suppress
+        if self.pending_suppress:
+            # build the list of codes to suppress
+            codes = [c for c in self.pending_suppress
+                        if ITEM_BY_ID.get(c) is not None #if the key exists
+                        and ITEM_BY_ID[c].address is not None #if the item has an address i.e. is not an event
+                    ]
+            if codes:
+                results = await bizhawk.read(
+                    ctx.bizhawk_ctx,
+                    [(ITEM_BY_ID[c].address, 1, "Main RAM") for c in codes]
+                )
+                # go through the results and suppress all set flags
+                for code, data in zip(codes, results):
+                    if data[0] & ITEM_BY_ID[code].mask:
+                        new_value = data[0] & ~ITEM_BY_ID[code].mask
+                        await bizhawk.write(
+                            ctx.bizhawk_ctx,
+                            [(ITEM_BY_ID[code].address, [new_value], "Main RAM")]
+                        )
+                        self.pending_suppress.pop(code, None)
+                        logger.info(f"Suppressed native item {code}")
+                    else:
+                        # decrease the timeout
+                        self.pending_suppress[code] -= 1
+                        if self.pending_suppress[code] <= 0:
+                            self.pending_suppress.pop(code, None)
+                            logger.info(f"Timeout waiting for native item {code}")
 
 if __name__ == "__main__":
     from .consistency import validate_tables
