@@ -11,7 +11,7 @@ class CardData(NamedTuple):
 
 card_table:dict[int,CardData] = {
     "009 Bomb": CardData(9, 0x0A367E, 0x40),
-    "010 Bomb": CardData(10, 0x0A367E, 0x20),
+    "010 Bomb": CardData(10, 0x0A367E, 0x20, [9]),
     "013 Lamia": CardData(13, 0x0A367E, 0x04),
     "027 Adamantoise": CardData(27, 0x0A367C, 0x10),
     "029 Adamantoise": CardData(29, 0x0A367C, 0x04),
