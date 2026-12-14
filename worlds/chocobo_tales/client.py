@@ -88,7 +88,7 @@ class ChocoboTalesClient(BizHawkClient):
             card_index = self.pack_to_card[item.code]
             card_data = card_table[card_index]
             await self.write_memory(ctx, card_data.address, card_data.mask)
-        if item.address is None:
+        elif item.address is None:
             logger.info(f"No memory write defined for item {item_id}")
         else:
             await self.write_memory(ctx, item.address, item.mask)
