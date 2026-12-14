@@ -1,4 +1,5 @@
 from typing import NamedTuple, NewType, Optional
+
 from BaseClasses import ItemClassification
 
 Address = NewType("Address", int)
@@ -95,7 +96,13 @@ item_table:dict[str,ItemData] = {
     # events and items 400-500
         #"Tutorial End": ItemData(401, ItemClassification.progression), # after winning AC1_battle_1
     "Magnifying glass": ItemData(402, ItemClassification.useful, 0x0a367b, 0x02),
-    "Beginner Deck": ItemData(403, ItemClassification.progression, 0x0a3678, 0x08),
-    "Dueler Deck": ItemData(404, ItemClassification.progression, 0x0a3678, 0x10),
+        #"Beginner deck": ItemData(403, ItemClassification.progression, 0x0a3678, 0x08),
+    "Trainer Deck": ItemData(404, ItemClassification.progression, 0x0a3678, 0x10),
     "Fire crystal": ItemData(405, ItemClassification.progression, 0x0a3601, 0x08),
 }
+
+CARD_PACK_NAMES: list[str] = [
+    name
+    for name, data in item_table.items()
+    if data.code <= 122
+]

@@ -1,6 +1,7 @@
 from enum import Enum, StrEnum
 from typing import NamedTuple, Optional
-from rule_builder.rules import Rule, Has
+from rule_builder.rules import Rule, Has, HasAll, HasFromList
+from .item_table import CARD_PACK_NAMES
 
 class RegionName(StrEnum):
     EARLY_FARM = "Early Farm"
@@ -63,7 +64,7 @@ region_exits_table: dict[RegionName, list[Exit]] = {
         Exit(RegionName.VOLCANO_CARBUNCLE, Has("UC2 miracle 3"))
     ],
     RegionName.VOLCANO_CAVE: [
-        Exit(RegionName.VOLCANO_LAVA_LAKE, Has("Beginner Deck")),
+        Exit(RegionName.VOLCANO_LAVA_LAKE, Has("Trainer Deck")),
     ],
     RegionName.VOLCANO_LAVA_LAKE: [
         Exit(RegionName.UC1_BATTLE_LV3, Has("UC1 battle access")),
@@ -76,7 +77,7 @@ region_exits_table: dict[RegionName, list[Exit]] = {
         Exit(RegionName.UC2_BATTLE_LV2, Has("UC2 battle lv3 access")),
         Exit(RegionName.UC2_BATTLE_LV4, Has("UC2 battle lv4 access")),
         Exit(RegionName.UC2_BATTLE_LV5, Has("UC2 battle lv5 access")),
-        Exit(RegionName.VOLCANO_BOSS, Has("UC2 miracle 1")),
+        Exit(RegionName.VOLCANO_BOSS, HasAll("UC2 miracle 1","Trainer Deck") & HasFromList(CARD_PACK_NAMES, 10)),
     ],
 }
 

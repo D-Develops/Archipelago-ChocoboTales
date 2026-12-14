@@ -30,6 +30,7 @@ class ChocoboTalesClient(BizHawkClient):
         self.pending_suppress: dict[int, int] = {}
         self.suppress_timeout = 300 #around 5 minutes assuming 1 tick/second
         self.pack_to_card: dict[int, int] = {}
+        self.trainer_deck_granted = False
 
     async def validate_rom(self, ctx: "BizHawkClientContext") -> bool:
         ctx.game = self.game
@@ -63,12 +64,21 @@ class ChocoboTalesClient(BizHawkClient):
                     await ctx.send_msgs([{"cmd": "LocationChecks", "locations": [loc_id]}])
                     self.locally_sent.add(loc_id)
                     logger.info(f"Location {loc_id} checked")
-                    # mark for deletion the natively granted item if it was not also archipelago received
-                    if loc_data.native_item is not None:
-                        if item_table[loc_data.native_item].code not in {i.item for i in ctx.items_received}:
-                            self.pending_suppress[item_table[loc_data.native_item].code] = self.suppress_timeout
-                            logger.info(
-                                f"Item {loc_data.native_item} (ID {item_table[loc_data.native_item].code}) marked for suppression")
+                    await self._mark_items_for_deletion(ctx, loc_data)
+
+    async def _mark_items_for_deletion(self, ctx, loc_data: LocationData):
+        if loc_data.code == 32: #beginner deck
+            # if trainer deck already granted, reinstate it
+            if self.trainer_deck_granted:
+                await bizhawk.write(ctx.bizhawk_ctx, [(loc_data.address, [0x10], "Main RAM")])
+            else:
+                await bizhawk.write(ctx.bizhawk_ctx, [(loc_data.address, [0x00], "Main RAM")])
+        # mark for deletion the natively granted item if it was not also archipelago received
+        elif loc_data.native_item is not None:
+            if item_table[loc_data.native_item].code not in {i.item for i in ctx.items_received}:
+                self.pending_suppress[item_table[loc_data.native_item].code] = self.suppress_timeout
+                logger.info(
+                    f"Item {loc_data.native_item} (ID {item_table[loc_data.native_item].code}) marked for suppression")
 
     async def _process_received_items(self, ctx):
         #### 2. apply received items
@@ -80,7 +90,6 @@ class ChocoboTalesClient(BizHawkClient):
                 if item.item in self.pending_suppress:
                     logger.info(f"Removed received item {item.item} from suppression")
             self.items_received_index = len(ctx.items_received)
-
 
     async def give_item(self, ctx: BizHawkClientContext, item_id: int) -> None:
         item = ITEM_BY_ID[item_id]

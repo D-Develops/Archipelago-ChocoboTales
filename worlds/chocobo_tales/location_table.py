@@ -53,12 +53,12 @@ location_table:dict[str, LocationData] = {
     "LL1 battle lv4 - secret 3": LocationData(30, RegionName.LL1_BATTLE_LV4, 0x0a370b, 0x02, "Yelro"),
     "LL1 battle lv5 - secret 4": LocationData(31, RegionName.LL1_BATTLE_LV4, 0x0a370b, 0x01, "043 Titan"),
     # Dueler X, blazing blocks and Gelp house
-    "Dueler X - beginner deck": LocationData(32, RegionName.VOLCANO_CAVE, 0x0a3619, 0x02, "Beginner Deck"),
+    "Dueler X - beginner deck": LocationData(32, RegionName.VOLCANO_CAVE, 0x0a3678, 0x08), #this is the actual deck item address
     "Dueler X - card 1": LocationData(33, RegionName.VOLCANO_CAVE, 0x0a3619, 0x02, "114 Goblin"),
     "Dueler X - card 2": LocationData(34, RegionName.VOLCANO_CAVE, 0x0a3619, 0x02, "116 Goblin"),
     "Dueler X - card 3": LocationData(35, RegionName.VOLCANO_CAVE, 0x0a3619, 0x02, "117 Goblin"),
     "Behemoth - card reward": LocationData(36, RegionName.VOLCANO_LAVA_LAKE, 0xa03614, 0x10, "091 Iron Giant"),
-    "Dueler X - dueler deck": LocationData(37, RegionName.VOLCANO_LAVA_LAKE, 0x0a3664, 0x01, "Dueler deck"),
+    "Dueler X - trainer deck": LocationData(37, RegionName.VOLCANO_LAVA_LAKE, 0x0a3664, 0x01, "Trainer Deck"),
     "Blazing blocks silver": LocationData(38, RegionName.VOLCANO_LAVA_LAKE, 0x0a360F, 0x40, "001 Ifrit"),
     "Blazing blocks gold": LocationData(39, RegionName.VOLCANO_LAVA_LAKE, 0x0a360F, 0x2, "002 Ifrit"),
     "Blowgun blitz silver": LocationData(40, RegionName.GELP_HOUSE, 0x0a360e, 0x01, "015 Lamia"),
