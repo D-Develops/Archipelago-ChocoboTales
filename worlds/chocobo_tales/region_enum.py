@@ -24,7 +24,8 @@ class RegionName(StrEnum):
     CHUBBY_CAKE = "Chubby Cake"
     SCRIBBLES = "Scribbles"
     VOLCANO_SUMMIT = "Volcano Summit"
-    UC2_BATTLE_LV2_3 = "UC2 Battle lv2-3"
+    UC2_BATTLE_LV2 = "UC2 Battle lv2"
+    UC2_BATTLE_LV3 = "UC2 Battle lv3"
     UC2_BATTLE_LV4 = "UC2 Battle lv4"
     UC2_BATTLE_LV5 = "UC2 Battle lv5"
     VOLCANO_CARBUNCLE = "Volcano Carbuncle"
@@ -71,7 +72,8 @@ region_exits_table: dict[RegionName, list[Exit]] = {
         Exit(RegionName.VOLCANO_SUMMIT, Has("UC1 miracle 1")),
     ],
     RegionName.VOLCANO_SUMMIT: [
-        Exit(RegionName.UC2_BATTLE_LV2_3, Has("UC2 battle lv2-3 access")),
+        Exit(RegionName.UC2_BATTLE_LV2, Has("UC2 battle lv2 access")),
+        Exit(RegionName.UC2_BATTLE_LV2, Has("UC2 battle lv3 access")),
         Exit(RegionName.UC2_BATTLE_LV4, Has("UC2 battle lv4 access")),
         Exit(RegionName.UC2_BATTLE_LV5, Has("UC2 battle lv5 access")),
         Exit(RegionName.VOLCANO_BOSS, Has("UC2 miracle 1")),
