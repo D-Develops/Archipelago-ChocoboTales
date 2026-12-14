@@ -1,3 +1,5 @@
+from typing import List
+
 from worlds import _bizhawk as bizhawk
 from worlds._bizhawk.client import BizHawkClient
 from worlds._bizhawk.context import BizHawkClientContext
@@ -31,6 +33,8 @@ class ChocoboTalesClient(BizHawkClient):
         self.suppress_timeout = 300 #around 5 minutes assuming 1 tick/second
         self.pack_to_card: dict[int, int] = {}
         self.trainer_deck_granted = False
+        self.granted_cards = set[int] = set()
+        self.queued_cards_to_grant = set[int] = set()
 
     async def validate_rom(self, ctx: "BizHawkClientContext") -> bool:
         ctx.game = self.game
@@ -46,8 +50,8 @@ class ChocoboTalesClient(BizHawkClient):
             logger.info(f"Loaded pack-to-card mapping for {len(self.pack_to_card)} packs.")
         try:
             await self._process_location_check(ctx)
-            await self._process_received_items(ctx)
             await self._process_pending_suppression(ctx)
+            await self._process_received_items(ctx)
         except bizhawk.RequestFailedError:
             # it is normal to get here when emulator is not available for any reason
             return
@@ -81,7 +85,6 @@ class ChocoboTalesClient(BizHawkClient):
                     f"Item {loc_data.native_item} (ID {item_table[loc_data.native_item].code}) marked for suppression")
 
     async def _process_received_items(self, ctx):
-        #### 2. apply received items
         # check whether there are new received items
         if len(ctx.items_received) > self.items_received_index:
             for item in ctx.items_received[self.items_received_index:]:
@@ -96,12 +99,35 @@ class ChocoboTalesClient(BizHawkClient):
         if item_id < 130: # i.e. a card by design
             card_index = self.pack_to_card[item.code]
             card_data = card_table[card_index]
-            await self.write_memory(ctx, card_data.address, card_data.mask)
+            #check if already granted through requirements
+            if card_index in self.granted_cards:
+                #discard it and grant a queued one instead
+                card_data = card_table[self.queued_cards_to_grant.pop()]
+            #check if there are requirements
+            elif card_data.requirements is not None:
+                missing_id = None
+                for req_id in card_data.requirements:
+                    # if one is not in the list already
+                    if req_id not in self.granted_cards:
+                        missing_id = req_id
+                        break
+                if missing_id is not None:
+                    # queue the received card for when later we receive the requirement
+                    self.queued_cards_to_grant.add(card_index)
+                    # grant the missing requirement
+                    card = card_table[missing_id]
+            #whatever happened, grant the selected card
+            await self.grant_card(ctx, card_data)
         elif item.address is None:
             logger.info(f"No memory write defined for item {item_id}")
         else:
             await self.write_memory(ctx, item.address, item.mask)
             logger.info(f"Item {item_id} given")
+
+    async def grant_card(self, ctx: BizHawkClientContext, card) -> None:
+        self.granted_cards.add(card.card_index)
+        await self.write_memory(ctx, card.address, card.mask)
+        logger.info(f"Card {card.code} given")
 
     async def write_memory(self, ctx, address, new_mask):
         # copy the mask already present and OR it to new mask
@@ -110,7 +136,7 @@ class ChocoboTalesClient(BizHawkClient):
         await bizhawk.write(ctx.bizhawk_ctx, [(address, [new_value], "Main RAM")])
 
     async def _process_pending_suppression(self, ctx):
-        #### 3. scan for pending suppress
+        # scan for pending suppress
         if self.pending_suppress:
             # build the list of codes to suppress
             codes = [c for c in self.pending_suppress

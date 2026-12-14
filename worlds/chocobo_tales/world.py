@@ -56,34 +56,18 @@ class ChocoboTalesWorld(World):
     def _assign_cards_to_packs(self):
         available_cards = list(card_table.values())
         self.random.shuffle(available_cards)
-        # get cards from item_table, basically a list of 1, 2, 3, ..., 122
-        card_codes = sorted(
+
+        # get packs from item_table, basically a list of 1, 2, 3, ..., 122
+        pack_codes = sorted(
             item.code for item in item_table.values()
             if item.code < 130
-        )
-        # check that we have enough cards
-        if len(available_cards) < len(card_codes):
+        )        # check that we have enough cards
+
+        if len(available_cards) < len(pack_codes):
             raise ValueError(
-                f"Not enough cards ({len(available_cards)}) for card packs ({len(card_codes)})"
+                f"Not enough cards ({len(available_cards)}) for card packs ({len(pack_codes)})"
             )
-        # assign the cards
-        for code in card_codes:
-            popped_card = available_cards.pop()
-            missing_id = None
-            if popped_card.requirements is not None:
-                # check each requirement
-                for req_id in popped_card.requirements:
-                    # if one is not in the list already
-                    if req_id not in self.pack_to_card:
-                        missing_id = req_id
-                        break
-                if missing_id is not None:
-                    self.pack_to_card[code] = missing_id
-                    # insert the card back into the available_cards list instead of the other
-                    for card in available_cards:
-                        if card.id is missing_id:
-                            card.id = popped_card.id
-                            break
-                else:
-                    #all requirements where satisfied
-                    self.pack_to_card[code] = popped_card.id
+
+        # make the assignment
+        for code in pack_codes:
+            self.pack_to_card[code] = available_cards.pop()
