@@ -99,6 +99,7 @@ item_table:dict[str,ItemData] = {
         #"Beginner deck": ItemData(403, ItemClassification.progression, 0x0a3678, 0x08),
     "Trainer Deck": ItemData(404, ItemClassification.progression, 0x0a3678, 0x10),
     "Fire crystal": ItemData(405, ItemClassification.progression, 0x0a3601, 0x08),
+    "Nothing": ItemData(406, ItemClassification.filler),
 }
 
 CARD_PACK_NAMES: list[str] = [
