@@ -2,9 +2,10 @@ from typing import NamedTuple, NewType, List, Optional
 
 Address = NewType("Address", int)
 Mask = NewType("Mask", int)
+CardCode = NewType("CardCode", int)
 
 class CardData(NamedTuple):
-    code : int
+    code : CardCode
     address: Address
     mask: Mask
     requirements: Optional[List[int]] = None

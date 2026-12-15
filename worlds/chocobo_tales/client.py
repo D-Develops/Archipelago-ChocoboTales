@@ -33,7 +33,8 @@ class ChocoboTalesClient(BizHawkClient):
         super().__init__()
         self.items_received_index = 0
         self.locally_sent: set[int] = set()
-        self.pending_suppress: dict[int, int] = {}
+        self.pending_suppress_items: dict[int, int] = {}
+        self.pending_suppress_cards: dict[int, int] = {}
         self.suppress_timeout = 300 #around 5 minutes assuming 1 tick/second
         self.pack_to_card: dict[int, int] = {}
         self.trainer_deck_granted = False
@@ -75,32 +76,35 @@ class ChocoboTalesClient(BizHawkClient):
                     await self._mark_items_for_deletion(ctx, loc_data)
 
     async def _mark_items_for_deletion(self, ctx, loc_data: LocationData):
-        code_to_mark = None
-        if loc_data.code == 402: #beginner deck
+        if loc_data.code == location_table["Dueler X - beginner deck"].code:
             # if trainer deck already granted, reinstate it since the beginner deck check unflags it
             if self.trainer_deck_granted:
                 await bizhawk.write(ctx.bizhawk_ctx, [(loc_data.address, [0x10], "Main RAM")])
             else:
                 await bizhawk.write(ctx.bizhawk_ctx, [(loc_data.address, [0x00], "Main RAM")])
-        elif loc_data.code < 130: #a card
-            if card_table[loc_data.native_item].code not in self.granted_cards:
-                code_to_mark = card_table[loc_data.native_item].code
+        elif loc_data.native_item in card_table: # a card
+            card_code = card_table[loc_data.native_item].code
+            if card_code not in self.granted_cards:
+                self.pending_suppress_cards[card_code] = self.suppress_timeout
+                logger.info(f"Card {loc_data.native_item} (ID {card_code}) marked for suppression")
         elif loc_data.native_item is not None:
-            if item_table[loc_data.native_item].code not in {i.item for i in ctx.items_received}:
-                code_to_mark = item_table[loc_data.native_item].code
-        # mark for deletion the natively granted item if it was not also archipelago received
-        if code_to_mark is not None:
-            self.pending_suppress[code_to_mark] = self.suppress_timeout
-            logger.info(f"Item {loc_data.native_item} (ID {code_to_mark}) marked for suppression")
+            code = item_table[loc_data.native_item].code
+            if code not in {i.item for i in ctx.items_received}:
+                self.pending_suppress_items[code] = self.suppress_timeout
+                logger.info(f"Item {loc_data.native_item} (ID {code}) marked for suppression")
 
     async def _process_received_items(self, ctx):
         # check whether there are new received items
         if len(ctx.items_received) > self.items_received_index:
             for item in ctx.items_received[self.items_received_index:]:
                 await self.give_item(ctx, item.item)
-                self.pending_suppress.pop(item.item, None)
-                if item.item in self.pending_suppress:
-                    logger.info(f"Removed received item {item.item} from suppression")
+                if item.item < 130: # i.e. a card:
+                    card_code = self.pack_to_card.get(item.item)
+                    if self.pending_suppress_cards.pop(card_code, None) is not None:
+                        logger.info(f"Removed received card {card_code} from suppression")
+                else:
+                    if self.pending_suppress_items.pop(item.item, None) is not None:
+                        logger.info(f"Removed received item {item.item} from suppression")
             self.items_received_index = len(ctx.items_received)
 
     async def give_item(self, ctx: BizHawkClientContext, item_id: int) -> None:
@@ -144,35 +148,39 @@ class ChocoboTalesClient(BizHawkClient):
         new_value = current | new_mask
         await bizhawk.write(ctx.bizhawk_ctx, [(address, [new_value], "Main RAM")])
 
-    async def _process_pending_suppression(self, ctx):
+    async def _suppress_scan(self, ctx, pending: dict[int, int], table, name:str):
         # scan for pending suppress
-        if self.pending_suppress:
+        if pending:
             # build the list of codes to suppress
-            codes = [c for c in self.pending_suppress
-                        if ITEM_BY_ID.get(c) is not None #if the key exists
-                        and ITEM_BY_ID[c].address is not None #if the item has an address i.e. is not an event
+            codes = [c for c in pending
+                        if table.get(c) is not None #if the key exists
+                        and table[c].address is not None #if the item has an address
                     ]
             if codes:
                 results = await bizhawk.read(
                     ctx.bizhawk_ctx,
-                    [(ITEM_BY_ID[c].address, 1, "Main RAM") for c in codes]
+                    [(table[c].address, 1, "Main RAM") for c in codes]
                 )
                 # go through the results and suppress all set flags
                 for code, data in zip(codes, results):
-                    if data[0] & ITEM_BY_ID[code].mask:
-                        new_value = data[0] & ~ITEM_BY_ID[code].mask
+                    if data[0] & table[code].mask:
+                        new_value = data[0] & ~table[code].mask
                         await bizhawk.write(
                             ctx.bizhawk_ctx,
-                            [(ITEM_BY_ID[code].address, [new_value], "Main RAM")]
+                            [(table[code].address, [new_value], "Main RAM")]
                         )
-                        self.pending_suppress.pop(code, None)
-                        logger.info(f"Suppressed native item {code}")
+                        pending.pop(code, None)
+                        logger.info(f"Suppressed native item {name} {code}")
                     else:
                         # decrease the timeout
-                        self.pending_suppress[code] -= 1
-                        if self.pending_suppress[code] <= 0:
-                            self.pending_suppress.pop(code, None)
-                            logger.info(f"Timeout waiting for native item {code}")
+                        pending[code] -= 1
+                        if pending[code] <= 0:
+                            pending.pop(code, None)
+                            logger.info(f"Timeout waiting for native item {name} {code}")
+
+    async def _process_pending_suppression(self, ctx):
+        await self._suppress_scan(ctx, self.pending_suppress_items, ITEM_BY_ID, "item")
+        await self._suppress_scan(ctx, self.pending_suppress_cards, CARD_BY_ID, "card")
 
 if __name__ == "__main__":
     from .consistency import validate_tables
