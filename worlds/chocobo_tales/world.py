@@ -70,4 +70,4 @@ class ChocoboTalesWorld(World):
 
         # make the assignment
         for code in pack_codes:
-            self.pack_to_card[code] = available_cards.pop()
+            self.pack_to_card[code] = available_cards.pop().code

@@ -9,7 +9,7 @@ class CardData(NamedTuple):
     mask: Mask
     requirements: Optional[List[int]] = None
 
-card_table:dict[int,CardData] = {
+card_table:dict[str,CardData] = {
     "001 Ifrit": CardData(1, 0x0a367f, 0x40),
     "002 Ifrit": CardData(2, 0x0a367f, 0x20, [1]),
 

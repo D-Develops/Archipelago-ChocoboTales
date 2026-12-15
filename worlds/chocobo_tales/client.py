@@ -9,7 +9,7 @@ from NetUtils import ClientStatus
 
 from .item_table import item_table, ItemData
 from .location_table import location_table, LocationData
-from .card_table import card_table
+from .card_table import card_table, CardData
 
 LOCATION_BY_ID: dict[int, LocationData] = {
     loc.code: loc
@@ -19,6 +19,10 @@ LOCATION_BY_ID: dict[int, LocationData] = {
 
 ITEM_BY_ID: dict[int, ItemData] = {
     item.code: item for item in item_table.values() if item.code is not None
+}
+
+CARD_BY_ID: dict[int, CardData] = {
+    card.code: card for card in card_table.values() if card.code is not None
 }
 
 class ChocoboTalesClient(BizHawkClient):
@@ -33,8 +37,8 @@ class ChocoboTalesClient(BizHawkClient):
         self.suppress_timeout = 300 #around 5 minutes assuming 1 tick/second
         self.pack_to_card: dict[int, int] = {}
         self.trainer_deck_granted = False
-        self.granted_cards = set[int] = set()
-        self.queued_cards_to_grant = set[int] = set()
+        self.granted_cards: set[int] = set()
+        self.queued_cards_to_grant: set[int] = set()
 
     async def validate_rom(self, ctx: "BizHawkClientContext") -> bool:
         ctx.game = self.game
@@ -57,7 +61,7 @@ class ChocoboTalesClient(BizHawkClient):
             return
 
     async def _process_location_check(self, ctx):
-        #### 1. check for new locations to send
+        # check for new locations to send
         for loc_id, loc_data in LOCATION_BY_ID.items():
             # if we checked the item already skip it else read the data
             if loc_id not in ctx.checked_locations and loc_id not in self.locally_sent:
@@ -103,11 +107,11 @@ class ChocoboTalesClient(BizHawkClient):
         item = ITEM_BY_ID[item_id]
         if item_id < 130: # i.e. a card by design
             card_index = self.pack_to_card[item.code]
-            card_data = card_table[card_index]
+            card_data = CARD_BY_ID[card_index]
             #check if already granted through requirements
             if card_index in self.granted_cards:
                 #discard it and grant a queued one instead
-                card_data = card_table[self.queued_cards_to_grant.pop()]
+                card_data = CARD_BY_ID[self.queued_cards_to_grant.pop()]
             #check if there are requirements
             elif card_data.requirements is not None:
                 missing_id = None
@@ -120,7 +124,7 @@ class ChocoboTalesClient(BizHawkClient):
                     # queue the received card for when later we receive the requirement
                     self.queued_cards_to_grant.add(card_index)
                     # grant the missing requirement
-                    card_data = card_table[missing_id]
+                    card_data = CARD_BY_ID[missing_id]
             #whatever happened, grant the selected card
             await self.grant_card(ctx, card_data)
         elif item.address is None:
@@ -130,7 +134,7 @@ class ChocoboTalesClient(BizHawkClient):
             logger.info(f"Item {item_id} given")
 
     async def grant_card(self, ctx: BizHawkClientContext, card) -> None:
-        self.granted_cards.add(card.card_index)
+        self.granted_cards.add(card.code)
         await self.write_memory(ctx, card.address, card.mask)
         logger.info(f"Card {card.code} given")
 
