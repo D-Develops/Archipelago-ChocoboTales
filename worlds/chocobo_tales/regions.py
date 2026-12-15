@@ -1,5 +1,6 @@
 from __future__ import annotations
-from BaseClasses import Entrance, Region
+from BaseClasses import Entrance, Region, Location, ItemClassification
+from .items import ChocoboTalesItem
 
 from .region_enum import RegionName, region_exits_table, entrance_name
 
@@ -19,6 +20,23 @@ def create_all_regions(world:ChocoboTalesWorld) -> None:
     }
     # submit it to the multiworld as a list
     world.multiworld.regions += regions.values()
+
+    # create goal event
+    victory_location = Location(
+        world.player,
+        "Defeat the Final Boss",
+        None,
+        world.get_region(RegionName.VOLCANO_BOSS)
+    )
+    #place the event item in the victory location
+    victory_item = ChocoboTalesItem(
+        "Victory",
+        ItemClassification.progression,
+        None,
+        world.player
+    )
+    victory_location.place_locked_item(victory_item)
+
 
 def connect_regions(world:ChocoboTalesWorld) -> None:
     for origin_name, exits in region_exits_table.items():
