@@ -25,9 +25,9 @@ card_table:dict[int,CardData] = {
     "013 Lamia": CardData(13, 0x0A367E, 0x04),
 
     "015 Lamia": CardData(15, 0x0A367E, 0x01),
-    "016 Lamia": CardData(16, 0x0A367D, 0x80),
+    "016 Lamia": CardData(16, 0x0A367D, 0x80, [15]),
     "017 Lamia": CardData(17, 0x0A367D, 0x40),
-    "018 Lamia": CardData(18, 0x0A367D, 0x20),
+    "018 Lamia": CardData(18, 0x0A367D, 0x20, [18]),
     "019 Phoenix": CardData(19, 0x0A367d, 0x10),
     "020 Phoenix": CardData(20, 0x0A367d, 0x08),
     "021 Phoenix": CardData(21, 0x0A367d, 0x04),
