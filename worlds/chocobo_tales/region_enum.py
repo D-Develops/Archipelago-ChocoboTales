@@ -45,7 +45,7 @@ region_exits_table: dict[RegionName, list[Exit]] = {
         Exit(RegionName.FARM_ROCK, Has("AC1 miracle 3")),
         Exit(RegionName.LOWER_VOLCANO, Has("AC1 miracle 2")),
         Exit(RegionName.VILLAGE_OUTSKIRTS, Has("AC1 miracle 2")),
-        Exit(RegionName.GELP_HOUSE, Has("Beginner Deck")), # since chocobos on the ground cannot be randomized currently
+        Exit(RegionName.GELP_HOUSE, Has("Trainer Deck")), # since chocobos on the ground cannot be randomized currently
         Exit(RegionName.CHUBBY_CAKE, Has("UC1 miracle 2")),
         Exit(RegionName.SCRIBBLES, Has("Dolly")),
         Exit(RegionName.CHEESE, Has("Belle")),
