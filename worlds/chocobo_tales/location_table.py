@@ -10,6 +10,7 @@ class LocationData(NamedTuple):
     address: Optional[Address] = None
     mask: Optional[Mask] = None
     native_item: Optional[str] = None
+    excluded_from_progression: Optional[bool] = False
 
 location_table:dict[str, LocationData] = {
     # cards
@@ -21,14 +22,14 @@ location_table:dict[str, LocationData] = {
     "AC1 under 25 seconds": LocationData(31, RegionName.LOWER_VOLCANO, 0x0a36f9, 0x10, "031 Cactuar"),
     "AC1 battle lv5 - reward": LocationData(34, RegionName.LOWER_VOLCANO, 0x0a36f9, 0x40, "034 Cactuar"),
     "Bomberwall silver": LocationData(9, RegionName.LOWER_VOLCANO, 0x0a360e, 0x40, "009 Bomb"),
-    "Bomberwall gold": LocationData(10, RegionName.LOWER_VOLCANO, 0x0a360e, 0x10, "010 Bomb"),
+    "Bomberwall gold": LocationData(10, RegionName.LOWER_VOLCANO, 0x0a360e, 0x10, "010 Bomb", True),
     "Volcano base ledge card": LocationData(13, RegionName.LOWER_VOLCANO, 0x0a360e, 0x04, "013 Lamia"),
     "Cliffhanger silver": LocationData(25, RegionName.MIDDLE_VOLCANO, 0x0a373f, 0x20, "025 Adamantoise"),
-    "Cliffhanger gold": LocationData(26, RegionName.MIDDLE_VOLCANO, 0x0a373f, 0x10, "026 Adamantoise"),
+    "Cliffhanger gold": LocationData(26, RegionName.MIDDLE_VOLCANO, 0x0a373f, 0x10, "026 Adamantoise", True),
     "Volcano lava island card": LocationData(32, RegionName.VOLCANO_LAVA_ISLAND, 0x0a3613, 0x80, "032 Cactuar"),
     "Slide card": LocationData(108, RegionName.VILLAGE_OUTSKIRTS, 0x0a361a, 0x20, "108 Bahamut"),
     "Bubble bounce silver": LocationData(70, RegionName.VILLAGE_OUTSKIRTS, 0x0a3617, 0x04, "070 Bismarck"),
-    "Bubble bounce gold": LocationData(71, RegionName.VILLAGE_OUTSKIRTS, 0x0a3617, 0x01, "071 Bismarck"),
+    "Bubble bounce gold": LocationData(71, RegionName.VILLAGE_OUTSKIRTS, 0x0a3617, 0x01, "071 Bismarck", True),
     "Beach card": LocationData(14, RegionName.VILLAGE_OUTSKIRTS, 0x0a360e, 0x02, "014 Lamia"),
     "LL1 battle lv5 - secret 4": LocationData(43, RegionName.LL1_BATTLE_LV4, 0x0a370b, 0x01, "043 Titan"),
     "LL1 trial - secret 5": LocationData(7, RegionName.LL1_TRIAL, 0x0a370a, 0x80, "007 Bomb"),
@@ -38,19 +39,19 @@ location_table:dict[str, LocationData] = {
     "Dueler X - card 3": LocationData(117, RegionName.VOLCANO_CAVE, 0x0a3619, 0x02, "117 Goblin"),
     "Behemoth - card reward": LocationData(91, RegionName.VOLCANO_LAVA_LAKE, 0x0a3614, 0x10, "091 Iron Giant"),
     "Blazing blocks silver": LocationData(1, RegionName.VOLCANO_LAVA_LAKE, 0x0a360F, 0x40, "001 Ifrit"),
-    "Blazing blocks gold": LocationData(2, RegionName.VOLCANO_LAVA_LAKE, 0x0a360F, 0x2, "002 Ifrit"),
+    "Blazing blocks gold": LocationData(2, RegionName.VOLCANO_LAVA_LAKE, 0x0a360F, 0x2, "002 Ifrit", True),
     "Blowgun blitz silver": LocationData(15, RegionName.GELP_HOUSE, 0x0a360e, 0x01, "015 Lamia"),
-    "Blowgun blitz gold": LocationData(16, RegionName.GELP_HOUSE, 0x0a360d, 0x20, "016 Lamia"),
+    "Blowgun blitz gold": LocationData(16, RegionName.GELP_HOUSE, 0x0a360d, 0x20, "016 Lamia", True),
     "Job juggler silver": LocationData(17, RegionName.GELP_HOUSE, 0x0a360d, 0x80, "017 Lamia"),
-    "Job juggler gold": LocationData(18, RegionName.GELP_HOUSE, 0x0a360d, 0x60, "018 Lamia"),
+    "Job juggler gold": LocationData(18, RegionName.GELP_HOUSE, 0x0a360d, 0x60, "018 Lamia", True),
     "UC1 - secret 5": LocationData(19, RegionName.VOLCANO_LAVA_LAKE, 0x0a3712, 0x80, "019 Phoenix"),
     "Mole hole card": LocationData(62, RegionName.MOLE_HOLE, 0x0a3610, 0x02, "062 Mist Dragon"),
     "Chubby cake card": LocationData(99, RegionName.CHUBBY_CAKE, 0x0a361b, 0x20, "099 Odin"),
     "Silly scribbles silver": LocationData(45, RegionName.SCRIBBLES, 0x0a3612, 0x04, "045 Titan"),
-    "Silly scribbles gold": LocationData(46, RegionName.SCRIBBLES, 0x0a3611, 0x80, "046 Titan"),
+    "Silly scribbles gold": LocationData(46, RegionName.SCRIBBLES, 0x0a3611, 0x80, "046 Titan", True),
     "Carbuncle - Volcano": LocationData(73, RegionName.VOLCANO_CARBUNCLE, 0x0a3616, 0x40, "073 Carbuncle"),
     "Cheese chase silver": LocationData(35, RegionName.CHEESE, 0x0a3613, 0x20, "035 Cactuar"),
-    "Cheese chase gold": LocationData(36, RegionName.CHEESE, 0x0a3613, 0x08, "036 Cactuar"),
+    "Cheese chase gold": LocationData(36, RegionName.CHEESE, 0x0a3613, 0x08, "036 Cactuar", True),
     "UC1 - secret 7": LocationData(20, RegionName.VOLCANO_LAVA_LAKE, 0x0a3712, 0x20, "020 Phoenix"),
     "UC2 - secret 6": LocationData(21, RegionName.VOLCANO_SUMMIT, 0x0a3716, 0x40, "021 Phoenix"),
     "UC2 - secret 7": LocationData(23, RegionName.VOLCANO_SUMMIT, 0x0a3716, 0x20, "023 Phoenix"),
