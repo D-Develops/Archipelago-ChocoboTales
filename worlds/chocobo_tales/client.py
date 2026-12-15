@@ -71,18 +71,23 @@ class ChocoboTalesClient(BizHawkClient):
                     await self._mark_items_for_deletion(ctx, loc_data)
 
     async def _mark_items_for_deletion(self, ctx, loc_data: LocationData):
+        code_to_mark = None
         if loc_data.code == 32: #beginner deck
-            # if trainer deck already granted, reinstate it
+            # if trainer deck already granted, reinstate it since the beginner deck check unflags it
             if self.trainer_deck_granted:
                 await bizhawk.write(ctx.bizhawk_ctx, [(loc_data.address, [0x10], "Main RAM")])
             else:
                 await bizhawk.write(ctx.bizhawk_ctx, [(loc_data.address, [0x00], "Main RAM")])
-        # mark for deletion the natively granted item if it was not also archipelago received
+        elif loc_data.code < 130: #a card
+            if card_table[loc_data.native_item].code not in self.granted_cards:
+                code_to_mark = card_table[loc_data.native_item].code
         elif loc_data.native_item is not None:
             if item_table[loc_data.native_item].code not in {i.item for i in ctx.items_received}:
-                self.pending_suppress[item_table[loc_data.native_item].code] = self.suppress_timeout
-                logger.info(
-                    f"Item {loc_data.native_item} (ID {item_table[loc_data.native_item].code}) marked for suppression")
+                code_to_mark = item_table[loc_data.native_item].code
+        # mark for deletion the natively granted item if it was not also archipelago received
+        if code_to_mark is not None:
+            self.pending_suppress[code_to_mark] = self.suppress_timeout
+            logger.info(f"Item {loc_data.native_item} (ID {code_to_mark}) marked for suppression")
 
     async def _process_received_items(self, ctx):
         # check whether there are new received items
@@ -115,7 +120,7 @@ class ChocoboTalesClient(BizHawkClient):
                     # queue the received card for when later we receive the requirement
                     self.queued_cards_to_grant.add(card_index)
                     # grant the missing requirement
-                    card = card_table[missing_id]
+                    card_data = card_table[missing_id]
             #whatever happened, grant the selected card
             await self.grant_card(ctx, card_data)
         elif item.address is None:
