@@ -74,7 +74,7 @@ region_exits_table: dict[RegionName, list[Exit]] = {
     ],
     RegionName.VOLCANO_SUMMIT: [
         Exit(RegionName.UC2_BATTLE_LV2, Has("UC2 battle lv2 access")),
-        Exit(RegionName.UC2_BATTLE_LV2, Has("UC2 battle lv3 access")),
+        Exit(RegionName.UC2_BATTLE_LV3, Has("UC2 battle lv3 access")),
         Exit(RegionName.UC2_BATTLE_LV4, Has("UC2 battle lv4 access")),
         Exit(RegionName.UC2_BATTLE_LV5, Has("UC2 battle lv5 access")),
         Exit(RegionName.VOLCANO_BOSS, HasAll("UC2 miracle 1","Trainer Deck") & HasFromList(*CARD_PACK_NAMES, count=10)),
