@@ -72,7 +72,7 @@ class ChocoboTalesClient(BizHawkClient):
 
     async def _mark_items_for_deletion(self, ctx, loc_data: LocationData):
         code_to_mark = None
-        if loc_data.code == 32: #beginner deck
+        if loc_data.code == 402: #beginner deck
             # if trainer deck already granted, reinstate it since the beginner deck check unflags it
             if self.trainer_deck_granted:
                 await bizhawk.write(ctx.bizhawk_ctx, [(loc_data.address, [0x10], "Main RAM")])
