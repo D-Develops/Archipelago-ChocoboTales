@@ -4,7 +4,7 @@ Address = NewType("Address", int)
 Mask = NewType("Mask", int)
 
 class CardData(NamedTuple):
-    id : int
+    code : int
     address: Address
     mask: Mask
     requirements: Optional[List[int]] = None
