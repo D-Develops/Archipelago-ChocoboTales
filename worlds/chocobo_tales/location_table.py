@@ -36,7 +36,7 @@ location_table:dict[str, LocationData] = {
     "Dueler X - card 1": LocationData(114, RegionName.VOLCANO_CAVE, 0x0a3619, 0x02, "114 Goblin"),
     "Dueler X - card 2": LocationData(116, RegionName.VOLCANO_CAVE, 0x0a3619, 0x02, "116 Goblin"),
     "Dueler X - card 3": LocationData(117, RegionName.VOLCANO_CAVE, 0x0a3619, 0x02, "117 Goblin"),
-    "Behemoth - card reward": LocationData(91, RegionName.VOLCANO_LAVA_LAKE, 0xa03614, 0x10, "091 Iron Giant"),
+    "Behemoth - card reward": LocationData(91, RegionName.VOLCANO_LAVA_LAKE, 0x0a3614, 0x10, "091 Iron Giant"),
     "Blazing blocks silver": LocationData(1, RegionName.VOLCANO_LAVA_LAKE, 0x0a360F, 0x40, "001 Ifrit"),
     "Blazing blocks gold": LocationData(2, RegionName.VOLCANO_LAVA_LAKE, 0x0a360F, 0x2, "002 Ifrit"),
     "Blowgun blitz silver": LocationData(15, RegionName.GELP_HOUSE, 0x0a360e, 0x01, "015 Lamia"),
@@ -51,7 +51,7 @@ location_table:dict[str, LocationData] = {
     "Carbuncle - Volcano": LocationData(73, RegionName.VOLCANO_CARBUNCLE, 0x0a3616, 0x40, "073 Carbuncle"),
     "Cheese chase silver": LocationData(35, RegionName.CHEESE, 0x0a3613, 0x20, "035 Cactuar"),
     "Cheese chase gold": LocationData(36, RegionName.CHEESE, 0x0a3613, 0x08, "036 Cactuar"),
-    "UC1 - secret 7": LocationData(20, RegionName.VOLCANO_LAVA_LAKE, 0x03712, 0x20, "020 Phoenix"),
+    "UC1 - secret 7": LocationData(20, RegionName.VOLCANO_LAVA_LAKE, 0x0a3712, 0x20, "020 Phoenix"),
     "UC2 - secret 6": LocationData(21, RegionName.VOLCANO_SUMMIT, 0x0a3716, 0x40, "021 Phoenix"),
     "UC2 - secret 7": LocationData(23, RegionName.VOLCANO_SUMMIT, 0x0a3716, 0x20, "023 Phoenix"),
 
