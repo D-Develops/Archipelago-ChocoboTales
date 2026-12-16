@@ -71,9 +71,9 @@ item_table:dict[str,ItemData] = {
         #"AC1 epilogue 3": ItemData(205, ItemClassification.filler, 0x0a36f4, 0x20),
     "AC1 miracle 3": ItemData(206, ItemClassification.progression, 0x0a35ff, 0x20), # moves rock hiding 033 Cactuar
     "LL1 miracle 1": ItemData(208, ItemClassification.progression, 0x0a35fe, 0x08), # makes the bean grow
-    "LL1 miracle 2": ItemData(210, ItemClassification.progression, 0x0a36fe, 0x08), # makes the rock wall explode
+    "LL1 miracle 2": ItemData(210, ItemClassification.progression, 0x0a35fe, 0x04), # makes the rock wall explode
     "LL1 miracle 3": ItemData(212, ItemClassification.progression, 0x0a35fe, 0x02), # makes vines grow towards lava island
-    "UC1 miracle 1": ItemData(214, ItemClassification.progression, 0x0a35fd, 0x20),
+    "UC1 miracle 1": ItemData(214, ItemClassification.progression, 0x0a35fd, 0x20), # makes it rain
     "UC1 miracle 2": ItemData(216, ItemClassification.progression, 0x0a35fd, 0x10),
     "UC1 miracle 3": ItemData(218, ItemClassification.progression, 0x0a35fd, 0x08),
     "UC2 miracle 1": ItemData(220, ItemClassification.progression, 0x0a3600, 0x02), # activate fire crystal

@@ -84,7 +84,7 @@ card_table:dict[str,CardData] = {
 
 
 
-    "099 Odin": CardData(99, 0x0a368b, 0x99),
+    "099 Odin": CardData(99, 0x0a368b, 0x10),
 
 
 
@@ -93,7 +93,7 @@ card_table:dict[str,CardData] = {
 
 
 
-    "108 Bahamut": CardData(108, 0x0a368b, 0x10),
+    "108 Bahamut": CardData(108, 0x0a368a, 0x08),
 
 
 
