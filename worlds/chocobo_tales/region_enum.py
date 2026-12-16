@@ -42,26 +42,35 @@ region_exits_table: dict[RegionName, list[Exit]] = {
         Exit(RegionName.VILLAGE),
     ],
     RegionName.VILLAGE: [
-        Exit(RegionName.FARM_ROCK, Has("AC1 miracle 3")),
-        Exit(RegionName.LOWER_VOLCANO, Has("AC1 miracle 2")),
-        Exit(RegionName.VILLAGE_OUTSKIRTS, Has("AC1 miracle 2")),
-        Exit(RegionName.GELP_HOUSE, Has("Trainer Deck")), # since chocobos on the ground cannot be randomized currently
-        Exit(RegionName.CHUBBY_CAKE, Has("UC1 miracle 2")),
+        #Exit(RegionName.FARM_ROCK, Has("AC1 miracle 3")),
+        Exit(RegionName.FARM_ROCK),
+        #Exit(RegionName.LOWER_VOLCANO, Has("AC1 miracle 2")),
+        Exit(RegionName.LOWER_VOLCANO),
+        #Exit(RegionName.VILLAGE_OUTSKIRTS, Has("AC1 miracle 2")),
+        Exit(RegionName.VILLAGE_OUTSKIRTS),
+        Exit(RegionName.GELP_HOUSE, Has("Trainer Deck") & HasFromList(*CARD_PACK_NAMES, count=8)),
+        #Exit(RegionName.CHUBBY_CAKE, Has("UC1 miracle 2")),
+        Exit(RegionName.CHUBBY_CAKE, HasAll("UC1 battle lv5 access", "Trainer Deck") & HasFromList(*CARD_PACK_NAMES, count=8)),
         Exit(RegionName.SCRIBBLES, Has("Dolly")),
         Exit(RegionName.CHEESE, Has("Belle")),
     ],
     RegionName.LOWER_VOLCANO: [
+        #Exit(RegionName.MIDDLE_VOLCANO, Has("LL1 miracle 1")),
+        Exit(RegionName.MIDDLE_VOLCANO),
         Exit(RegionName.LL1_BATTLE_LV2, Has("LL1 battle lv2 access")),
-        Exit(RegionName.MIDDLE_VOLCANO, Has("LL1 miracle 1")),
         Exit(RegionName.LL1_BATTLE_LV4, Has("LL1 battle lv4 access")),
         Exit(RegionName.LL1_BATTLE_LV5, Has("LL1 battle lv5 access")),
         Exit(RegionName.LL1_TRIAL, Has("LL1 trial access")),
-        Exit(RegionName.MOLE_HOLE, Has("UC1 miracle 3")),
+        #Exit(RegionName.MOLE_HOLE, Has("UC1 miracle 3")),
+        Exit(RegionName.MOLE_HOLE, Has("Trainer Deck") & HasFromList(*CARD_PACK_NAMES, count=8)),
     ],
     RegionName.MIDDLE_VOLCANO: [
-        Exit(RegionName.VOLCANO_LAVA_ISLAND, Has("LL1 miracle 3")),
-        Exit(RegionName.VOLCANO_CAVE, Has("LL1 miracle 2")),
-        Exit(RegionName.VOLCANO_CARBUNCLE, Has("UC2 miracle 3"))
+        #Exit(RegionName.VOLCANO_LAVA_ISLAND, Has("LL1 miracle 3")),
+        Exit(RegionName.VOLCANO_LAVA_ISLAND, Has("LL1 trial access")),
+        #Exit(RegionName.VOLCANO_CAVE, Has("LL1 miracle 2")),
+        Exit(RegionName.VOLCANO_CAVE, Has("LL1 battle lv2 access")),
+        #Exit(RegionName.VOLCANO_CARBUNCLE, Has("UC2 miracle 3"))
+        Exit(RegionName.VOLCANO_CARBUNCLE, HasAll("UC2 battle lv4 access", "UC1 battle lv3 access", "Trainer Deck") & HasFromList(*CARD_PACK_NAMES, count=8))
     ],
     RegionName.VOLCANO_CAVE: [
         Exit(RegionName.VOLCANO_LAVA_LAKE, Has("Trainer Deck")),
@@ -70,14 +79,17 @@ region_exits_table: dict[RegionName, list[Exit]] = {
         Exit(RegionName.UC1_BATTLE_LV3, Has("UC1 battle lv3 access")),
         Exit(RegionName.UC1_BATTLE_LV4, Has("UC1 battle lv4 access")),
         Exit(RegionName.UC1_BATTLE_LV5, Has("UC1 battle lv5 access")),
-        Exit(RegionName.VOLCANO_SUMMIT, Has("UC1 miracle 1")),
+        #Exit(RegionName.VOLCANO_SUMMIT, Has("UC1 miracle 1")),
+        Exit(RegionName.VOLCANO_SUMMIT, Has("UC1 battle lv3 access")),
     ],
     RegionName.VOLCANO_SUMMIT: [
         Exit(RegionName.UC2_BATTLE_LV2, Has("UC2 battle lv2 access")),
         Exit(RegionName.UC2_BATTLE_LV3, Has("UC2 battle lv3 access")),
         Exit(RegionName.UC2_BATTLE_LV4, Has("UC2 battle lv4 access")),
         Exit(RegionName.UC2_BATTLE_LV5, Has("UC2 battle lv5 access")),
-        Exit(RegionName.VOLCANO_BOSS, HasAll("UC2 miracle 1","Trainer Deck") & HasFromList(*CARD_PACK_NAMES, count=10)),
+        #Exit(RegionName.VOLCANO_BOSS, HasAll("UC2 miracle 1","Trainer Deck") & HasFromList(*CARD_PACK_NAMES, count=10)),
+        Exit(RegionName.VOLCANO_BOSS,
+             HasAll("UC2 battle lv3 access", "Trainer Deck") & HasFromList(*CARD_PACK_NAMES, count=8)),
     ],
 }
 

@@ -67,18 +67,18 @@ item_table:dict[str,ItemData] = {
         #"AC1 epilogue 1": ItemData(201, ItemClassification.filler, 0x0a36f4, 0x80),
         #"AC1 miracle 1": ItemData(202, ItemClassification.progression), # gazzy baloon pop
         #"AC1 epilogue 2": ItemData(203, ItemClassification.filler, 0x0a36f4, 0x40),
-    "AC1 miracle 2": ItemData(204, ItemClassification.progression, 0x0a35ff, 0x40), # gives chubby his meat to open lower volcano
+    #"AC1 miracle 2": ItemData(204, ItemClassification.progression, 0x0a35ff, 0x40), # gives chubby his meat to open lower volcano
         #"AC1 epilogue 3": ItemData(205, ItemClassification.filler, 0x0a36f4, 0x20),
-    "AC1 miracle 3": ItemData(206, ItemClassification.progression, 0x0a35ff, 0x20), # moves rock hiding 033 Cactuar
-    "LL1 miracle 1": ItemData(208, ItemClassification.progression, 0x0a35fe, 0x08), # makes the bean grow
-    "LL1 miracle 2": ItemData(210, ItemClassification.progression, 0x0a35fe, 0x04), # makes the rock wall explode
-    "LL1 miracle 3": ItemData(212, ItemClassification.progression, 0x0a35fe, 0x02), # makes vines grow towards lava island
-    "UC1 miracle 1": ItemData(214, ItemClassification.progression, 0x0a35fd, 0x20), # makes it rain
-    "UC1 miracle 2": ItemData(216, ItemClassification.progression, 0x0a35fd, 0x10),
-    "UC1 miracle 3": ItemData(218, ItemClassification.progression, 0x0a35fd, 0x08),
-    "UC2 miracle 1": ItemData(220, ItemClassification.progression, 0x0a3600, 0x02), # activate fire crystal
-    "UC2 miracle 2": ItemData(222, ItemClassification.filler, 0x0a35fd, 0x01), # cut carbuncle rope
-    "UC2 miracle 3": ItemData(224, ItemClassification.progression, 0x0a35fd, 0x02), # open volcano shortcut
+    #"AC1 miracle 3": ItemData(206, ItemClassification.progression, 0x0a35ff, 0x20), # moves rock hiding 033 Cactuar
+    #"LL1 miracle 1": ItemData(208, ItemClassification.progression, 0x0a35fe, 0x08), # makes the bean grow
+    #"LL1 miracle 2": ItemData(210, ItemClassification.progression, 0x0a35fe, 0x04), # makes the rock wall explode
+    #"LL1 miracle 3": ItemData(212, ItemClassification.progression, 0x0a35fe, 0x02), # makes vines grow towards lava island
+    #"UC1 miracle 1": ItemData(214, ItemClassification.progression, 0x0a35fd, 0x20), # makes it rain
+    #"UC1 miracle 2": ItemData(216, ItemClassification.progression, 0x0a35fd, 0x10),
+    #"UC1 miracle 3": ItemData(218, ItemClassification.progression, 0x0a35fd, 0x08),
+    #"UC2 miracle 1": ItemData(220, ItemClassification.progression, 0x0a3600, 0x02), # activate fire crystal
+    #"UC2 miracle 2": ItemData(222, ItemClassification.filler, 0x0a35fd, 0x01), # cut carbuncle rope
+    #"UC2 miracle 3": ItemData(224, ItemClassification.progression, 0x0a35fd, 0x02), # open volcano shortcut
 
     # unlocks 300-400
     "LL1 battle lv2 access": ItemData(307, ItemClassification.progression, 0x0a3704, 0x02),
