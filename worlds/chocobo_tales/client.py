@@ -131,7 +131,11 @@ class ChocoboTalesClient(BizHawkClient):
                     card_data = CARD_BY_ID[missing_id]
             #whatever happened, grant the selected card
             await self.grant_card(ctx, card_data)
-        elif item.address is None:
+
+        if item.code == location_table["Trainer Deck"].code:
+            self.trainer_deck_granted = True
+
+        if item.address is None:
             logger.info(f"No memory write defined for item {item_id}")
         else:
             await self.write_memory(ctx, item.address, item.mask)
@@ -170,13 +174,13 @@ class ChocoboTalesClient(BizHawkClient):
                             [(table[code].address, [new_value], "Main RAM")]
                         )
                         pending.pop(code, None)
-                        logger.info(f"Suppressed native item {name} {code}")
+                        logger.info(f"Suppressed native item {code}")
                     else:
                         # decrease the timeout
                         pending[code] -= 1
                         if pending[code] <= 0:
                             pending.pop(code, None)
-                            logger.info(f"Timeout waiting for native item {name} {code}")
+                            logger.info(f"Timeout waiting for native item {code}")
 
     async def _process_pending_suppression(self, ctx):
         await self._suppress_scan(ctx, self.pending_suppress_items, ITEM_BY_ID, "item")
