@@ -77,7 +77,7 @@ location_table:dict[str, LocationData] = {
     "UC1 - lv3 access": LocationData(213, RegionName.VOLCANO_LAVA_LAKE, 0x0a3713, 0x08, "UC1 battle lv3 access"),
     "UC1 battle lv3 - secret 2": LocationData(214, RegionName.UC1_BATTLE_LV3, 0x0a3713, 0x04, "UC1 battle lv4 access"),
     "UC1 battle lv4 - lv5 access": LocationData(215, RegionName.UC1_BATTLE_LV4, 0x0a3713, 0x02, "UC1 battle lv5 access"),
-    "UC2 battle lv3 - miracle 1": LocationData(216, RegionName.UC2_BATTLE_LV5, 0x0a3717, 0x02, "UC2 miracle 1"),
+    "UC2 battle lv3 - miracle 1": LocationData(216, RegionName.UC2_BATTLE_LV3, 0x0a3717, 0x02, "UC2 miracle 1"),
     "UC2 battle lv5 - secret 5": LocationData(217, RegionName.UC2_BATTLE_LV5, 0x0a3716, 0x80, "UC2 miracle 2"),
     "UC2 battle lv4 - secret 4": LocationData(218, RegionName.UC2_BATTLE_LV4, 0x0a3717, 0x01, "UC2 miracle 3"),
     "UC2 - secret 1 (1)": LocationData(219, RegionName.VOLCANO_SUMMIT, 0x0a3717, 0x08, "UC2 battle lv2 access"),

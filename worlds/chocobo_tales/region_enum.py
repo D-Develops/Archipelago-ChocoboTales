@@ -67,7 +67,7 @@ region_exits_table: dict[RegionName, list[Exit]] = {
         Exit(RegionName.VOLCANO_LAVA_LAKE, Has("Trainer Deck")),
     ],
     RegionName.VOLCANO_LAVA_LAKE: [
-        Exit(RegionName.UC1_BATTLE_LV3, Has("UC1 battle access")),
+        Exit(RegionName.UC1_BATTLE_LV3, Has("UC1 battle lv3 access")),
         Exit(RegionName.UC1_BATTLE_LV4, Has("UC1 battle lv4 access")),
         Exit(RegionName.UC1_BATTLE_LV5, Has("UC1 battle lv5 access")),
         Exit(RegionName.VOLCANO_SUMMIT, Has("UC1 miracle 1")),
