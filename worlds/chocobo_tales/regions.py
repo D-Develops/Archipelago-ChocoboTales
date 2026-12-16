@@ -20,7 +20,10 @@ def create_all_regions(world:ChocoboTalesWorld) -> None:
     }
     # submit it to the multiworld as a list
     world.multiworld.regions += regions.values()
+    define_goal(world)
 
+def define_goal(world):
+    victory_region = world.get_region(RegionName.VOLCANO_BOSS)
     # create goal event
     victory_location = Location(
         world.player,
@@ -28,6 +31,8 @@ def create_all_regions(world:ChocoboTalesWorld) -> None:
         None,
         world.get_region(RegionName.VOLCANO_BOSS)
     )
+    if victory_location not in victory_region.locations:
+        victory_region.locations.append(victory_location)
     #place the event item in the victory location
     victory_item = ChocoboTalesItem(
         "Victory",
