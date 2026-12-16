@@ -49,11 +49,11 @@ item_table:dict[str,ItemData] = {
     "Card Pack 34": ItemData(34, ItemClassification.useful),
     "Card Pack 35": ItemData(35, ItemClassification.useful),
     "Card Pack 36": ItemData(36, ItemClassification.useful),
-    "Card Pack 37": ItemData(37, ItemClassification.useful),
-    "Card Pack 38": ItemData(38, ItemClassification.useful),
-    "Card Pack 39": ItemData(39, ItemClassification.useful),
-    "Card Pack 40": ItemData(40, ItemClassification.useful),
-    "Card Pack 41": ItemData(41, ItemClassification.useful),
+    "Card Pack 37": ItemData(37, ItemClassification.filler),
+    "Card Pack 38": ItemData(38, ItemClassification.filler),
+    "Card Pack 39": ItemData(39, ItemClassification.filler),
+    "Card Pack 40": ItemData(40, ItemClassification.filler),
+    "Card Pack 41": ItemData(41, ItemClassification.filler),
 
     # chocobo 131-200 (there's only 20 of them, so more than enough, even if we successfully added the overworlds)
         #"Chubby": ItemData(131, ItemClassification.progression),
