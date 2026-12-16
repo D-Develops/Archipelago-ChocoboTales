@@ -18,7 +18,10 @@ def set_entrance_rules(world: ChocoboTalesWorld) -> None:
     for origin, exits in region_exits_table.items():
         for ex in exits:
             if ex.rule is not None:
-                world.set_rule(entrance_name(origin, ex.destination), ex.rule)
+                entrance = world.multiworld.get_entrance(
+                    entrance_name(origin, ex.destination),
+                    world.player)
+                world.set_rule(entrance, ex.rule)
 
 def set_excluded_locations(world: ChocoboTalesWorld) -> None:
     for location_name in location_table:
