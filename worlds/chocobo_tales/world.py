@@ -30,7 +30,7 @@ class ChocoboTalesWorld(World):
         regions.create_and_connect_regions(self)
         locations.create_locations(self)
 
-    def create_rules(self) -> None:
+    def set_rules(self) -> None:
         rules.set_rules(self)
 
     def generate_early(self) -> None:
